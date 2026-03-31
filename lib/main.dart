@@ -18,7 +18,7 @@ class ToDoList extends StatefulWidget {
   const ToDoList({super.key});
 
   @override
-  State<ToDoList> createState() => _ToDoListState();
+  State<ToDoList> createState() => _ToDoListState(); 
 }
 // 2º Class é a logica da contrução da janela 
 class _ToDoListState extends State<ToDoList> {
@@ -65,10 +65,14 @@ class _ToDoListState extends State<ToDoList> {
                       onChanged: (bool? valor)=>setState(() {
                         _tarefas[index]["concluida"] = valor!;
                       })),
+                      //colocar icone de lixeira e ao ser clicado excluir a tarefa 
+                      trailing: IconButton(onPressed: () => setState(() {
+                        _tarefas.removeAt(index);
+                      }), icon: Icon(Icons.delete))
                   )
                   )
             )
-          ],
+          ], 
         ),
         ),
     );
@@ -77,10 +81,15 @@ class _ToDoListState extends State<ToDoList> {
   //metodo para adicionar tarefa na lista 
   void _adicionarTarefa() {
     if(_tarefaController.text.trim().isNotEmpty){
-    setState(() {
+    setState(() { //chamando a musança de estado para atualizar a tela
       _tarefas.add({"titulo":_tarefaController.text,"concluida":false});
       _tarefaController.clear();
     });
     }
+  }
+  void deletarTarefa(){
+    setState(() {
+        _tarefaController.clear();
+    });
   }
 }
